@@ -37,14 +37,14 @@ program
     .command('open')
     .alias('o')
     .argument("<name>", "Nombre del proyecto")
-    .description('Abrir un proyecto en VSCode')
+    .description('Abrir un proyecto en el editor')
     .action(openProject);
 
 program
     .command('launch')
     .alias('x')
     .argument('<name>', 'Nombre del proyecto')
-    .description('Abre el proyecto en VS Code y ejecuta su comando')
+    .description('Abre el proyecto en el editor y ejecuta su comando')
     .action(launchProject);
 
 program

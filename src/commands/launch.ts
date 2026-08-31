@@ -1,6 +1,6 @@
 import db from '../db/db.js';
-import { exec } from 'child_process';
 import { spawn } from 'node:child_process';
+import { openInEditor } from '../utils/openEditor.js';
 
 export const launchProject = async (name: string) => {
     const project = db.data!.projects.find(p => p.name === name);
@@ -10,8 +10,12 @@ export const launchProject = async (name: string) => {
         return;
     }
 
-    console.log(`📂 Abriendo "${project.name}" en VS Code...`);
-    exec(`code "${project.path}"`);
+    const editor = await openInEditor(project.path);
+    if (editor) {
+        console.log(`📂 Abriendo "${project.name}" en ${editor}...`);
+    } else {
+        console.log(`⚠️ No se encontró un editor (cursor o code) en el PATH.`);
+    }
 
     if (!project.runCommand) {
         console.log(`⚠️ El proyecto "${project.name}" no tiene comando de ejecución.`);
